@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tổng ôn học kỳ I – Lớp 7</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",Arial,sans-serif;background:linear-gradient(160deg,#fff5f8,#ffeef4 55%,#fdf2e9);min-height:100vh;color:#4a2b3a;padding:28px 16px 48px}
+  .wrap{max-width:880px;margin:0 auto}
+  h1{text-align:center;font-size:clamp(26px,5vw,40px);color:#c2185b;margin-bottom:8px}
+  .sub{text-align:center;color:#8a5a6d;margin-bottom:30px;font-size:clamp(14px,2.6vw,17px)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+  .card{background:#fff;border:2px solid #f8c8da;border-radius:18px;padding:22px 20px;box-shadow:0 6px 18px rgba(194,24,91,.08)}
+  .card h2{font-size:21px;color:#ad1457;margin-bottom:6px}
+  .card p{font-size:14px;color:#7a5566;margin-bottom:16px;line-height:1.5}
+  .btn{display:block;text-align:center;text-decoration:none;font-weight:600;font-size:15px;padding:12px 10px;border-radius:12px;margin-bottom:10px}
+  .btn.quiz{background:#e91e63;color:#fff}
+  .btn.quiz:hover{background:#c2185b}
+  .btn.word{background:#fff;color:#ad1457;border:2px solid #f48fb1}
+  .btn.word:hover{background:#fce4ec}
+  .card.soon{opacity:.75;border-style:dashed}
+  .soon-tag{display:inline-block;background:#f8e1ec;color:#ad1457;font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px}
+  footer{text-align:center;margin-top:36px;color:#a07a8a;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Tổng ôn học kỳ I – Lớp 7</h1>
+  <p class="sub">Năm học 2026–2027 · Bấm vào môn để luyện trắc nghiệm online hoặc tải file Word đề cương</p>
+  <div class="grid">
+    <div class="card">
+      <h2>Tin học</h2>
+      <p>Đề cương 21 câu Bài 1–8 · 50 câu trắc nghiệm luyện tập</p>
+      <a class="btn quiz" href="https://msphuong1234-gif.github.io/ON-TAP-TIN-HOC-7-HK1/">Luyện trắc nghiệm online</a>
+      <a class="btn word" href="#" onclick="return taiWord('files/De-cuong-Tin-hoc-7-HK1.docx.b64','De-cuong-Tin-hoc-7-HK1.docx')">Tải file Word đề cương</a>
+    </div>
+    <div class="card">
+      <h2>Lịch sử</h2>
+      <p>Đề cương 15 câu trắc nghiệm, 2 câu đúng–sai, 2 câu tự luận · 50 câu luyện tập</p>
+      <a class="btn quiz" href="https://msphuong1234-gif.github.io/ON-TAP-LICH-SU-7-HK1/">Luyện trắc nghiệm online</a>
+      <a class="btn word" href="#" onclick="return taiWord('files/De-cuong-Lich-su-7-HK1.docx.b64','De-cuong-Lich-su-7-HK1.docx')">Tải file Word đề cương</a>
+    </div>
+    <div class="card soon"><h2>Toán</h2><p>Đề cương và bài luyện tập sẽ được bổ sung.</p><span class="soon-tag">Sắp có</span></div>
+    <div class="card soon"><h2>Ngữ văn</h2><p>Đề cương và bài luyện tập sẽ được bổ sung.</p><span class="soon-tag">Sắp có</span></div>
+    <div class="card soon"><h2>Tiếng Anh</h2><p>Đề cương và bài luyện tập sẽ được bổ sung.</p><span class="soon-tag">Sắp có</span></div>
+    <div class="card soon"><h2>Khoa học tự nhiên</h2><p>Đề cương và bài luyện tập sẽ được bổ sung.</p><span class="soon-tag">Sắp có</span></div>
+    <div class="card soon"><h2>Địa lí</h2><p>Đề cương và bài luyện tập sẽ được bổ sung.</p><span class="soon-tag">Sắp có</span></div>
+    <div class="card soon"><h2>Giáo dục công dân</h2><p>Đề cương và bài luyện tập sẽ được bổ sung.</p><span class="soon-tag">Sắp có</span></div>
+    <div class="card soon"><h2>Công nghệ</h2><p>Đề cương và bài luyện tập sẽ được bổ sung.</p><span class="soon-tag">Sắp có</span></div>
+  </div>
+  <footer>Chúc các em ôn tập tốt và đạt kết quả cao trong kỳ thi cuối học kỳ I!</footer>
+</div>
+<script>
+async function taiWord(url,ten){
+  try{
+    const r=await fetch(url); const t=await r.text();
+    const bin=atob(t.replace(/\s/g,''));
+    const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    const blob=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=ten;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  }catch(e){alert('Chưa tải được file, vui lòng thử lại.');}
+  return false;
+}
+</script>
+</body>
+</html>
